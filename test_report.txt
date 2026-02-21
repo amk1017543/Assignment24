@@ -1,0 +1,108 @@
+UNIT TEST REPORT
+================
+Generated: 2026-02-21T11:37:30
+Target module: c:/Assignment24/time.py
+Test module: c:/Assignment24/test_time_module.py
+Python: 3.14.2
+
+AT-A-GLANCE
+-----------
+Overall result: PASS
+Total tests: 18
+Passed: 18
+Failed: 0
+Errors: 0
+Skipped: 0
+Expected failures: 0
+Unexpected passes: 0
+
+TEST CONTEXT
+------------
+- Core conversions: timedelta/numeric to seconds, None behavior
+- Time formatting: normal inputs, precision truncation, invalid types
+- Edge cases: Unicode (Chinese/Arabic), very long string, inf/-inf
+- Timeout generators: interval multiplier and maximum cap
+- Async timeout detector: callback path, total timeout path, decorator
+
+DETAILED RESULTS
+----------------
+[PASS] test_time_module.TestAsyncTimeUtilities.test_aio_generator_timeout_detector_calls_on_timeout
+Context: Invoke on_timeout callback when per-yield timeout is exceeded.
+[PASS] test_time_module.TestAsyncTimeUtilities.test_aio_generator_timeout_detector_decorator
+Context: Decorator should wrap async generator and preserve yielded values.
+[PASS] test_time_module.TestAsyncTimeUtilities.test_aio_generator_timeout_detector_ignores_timeout_when_handler_none
+Context: Silently end iteration when timeout occurs and handler is None.
+[PASS] test_time_module.TestAsyncTimeUtilities.test_aio_generator_timeout_detector_total_timeout_path
+Context: Trigger timeout via total timeout threshold path.
+[PASS] test_time_module.TestAsyncTimeUtilities.test_aio_timeout_generator_with_unicode_items_and_interval_cap
+Context: Async timeout generator should support Unicode and interval capping.
+[PASS] test_time_module.TestTimeUtilities.test_delta_to_seconds_accepts_supported_types
+Context: Accept int, float, and timedelta input for second conversion.
+[PASS] test_time_module.TestTimeUtilities.test_delta_to_seconds_or_none
+Context: Return None for None input and convert numeric values.
+[PASS] test_time_module.TestTimeUtilities.test_delta_to_seconds_rejects_non_numeric_unicode_text
+Context: Reject unsupported Unicode string input type.
+[PASS] test_time_module.TestTimeUtilities.test_format_time_basic_supported_types
+Context: Format string, float, timedelta, and date values.
+[PASS] test_time_module.TestTimeUtilities.test_format_time_infinity_inputs_return_placeholder
+Context: Handle positive/negative infinity by returning placeholder time.
+[PASS] test_time_module.TestTimeUtilities.test_format_time_invalid_unicode_string_raises_value_error
+Context: Raise ValueError for non-numeric Unicode text input.
+[PASS] test_time_module.TestTimeUtilities.test_format_time_precision_truncation
+Context: Truncate formatted timedelta based on configured precision.
+[PASS] test_time_module.TestTimeUtilities.test_format_time_unknown_type_raises_type_error
+Context: Raise TypeError for unsupported object type.
+[PASS] test_time_module.TestTimeUtilities.test_format_time_very_long_numeric_string_input
+Context: Handle huge numeric string that overflows float conversion logic.
+[PASS] test_time_module.TestTimeUtilities.test_timedelta_to_seconds_with_fraction
+Context: Convert days, seconds, and microseconds to fractional seconds.
+[PASS] test_time_module.TestTimeUtilities.test_timeout_generator_accepts_unicode_iterable_items
+Context: Yield Unicode items (Chinese/Arabic) correctly within timeout.
+[PASS] test_time_module.TestTimeUtilities.test_timeout_generator_respects_timeout_multiplier_and_cap
+Context: Apply interval growth with multiplier and maximum interval cap.
+[PASS] test_time_module.TestTimeUtilities.test_to_iterable_callable_and_value
+Context: Resolve direct iterable and callable-based iterable.
+
+RAW RUN OUTPUT
+--------------
+test_aio_generator_timeout_detector_calls_on_timeout (test_time_module.TestAsyncTimeUtilities.test_aio_generator_timeout_detector_calls_on_timeout)
+Invoke on_timeout callback when per-yield timeout is exceeded. ... ok
+test_aio_generator_timeout_detector_decorator (test_time_module.TestAsyncTimeUtilities.test_aio_generator_timeout_detector_decorator)
+Decorator should wrap async generator and preserve yielded values. ... ok
+test_aio_generator_timeout_detector_ignores_timeout_when_handler_none (test_time_module.TestAsyncTimeUtilities.test_aio_generator_timeout_detector_ignores_timeout_when_handler_none)
+Silently end iteration when timeout occurs and handler is None. ... ok
+test_aio_generator_timeout_detector_total_timeout_path (test_time_module.TestAsyncTimeUtilities.test_aio_generator_timeout_detector_total_timeout_path)
+Trigger timeout via total timeout threshold path. ... ok
+test_aio_timeout_generator_with_unicode_items_and_interval_cap (test_time_module.TestAsyncTimeUtilities.test_aio_timeout_generator_with_unicode_items_and_interval_cap)
+Async timeout generator should support Unicode and interval capping. ... ok
+test_delta_to_seconds_accepts_supported_types (test_time_module.TestTimeUtilities.test_delta_to_seconds_accepts_supported_types)
+Accept int, float, and timedelta input for second conversion. ... ok
+test_delta_to_seconds_or_none (test_time_module.TestTimeUtilities.test_delta_to_seconds_or_none)
+Return None for None input and convert numeric values. ... ok
+test_delta_to_seconds_rejects_non_numeric_unicode_text (test_time_module.TestTimeUtilities.test_delta_to_seconds_rejects_non_numeric_unicode_text)
+Reject unsupported Unicode string input type. ... ok
+test_format_time_basic_supported_types (test_time_module.TestTimeUtilities.test_format_time_basic_supported_types)
+Format string, float, timedelta, and date values. ... ok
+test_format_time_infinity_inputs_return_placeholder (test_time_module.TestTimeUtilities.test_format_time_infinity_inputs_return_placeholder)
+Handle positive/negative infinity by returning placeholder time. ... ok
+test_format_time_invalid_unicode_string_raises_value_error (test_time_module.TestTimeUtilities.test_format_time_invalid_unicode_string_raises_value_error)
+Raise ValueError for non-numeric Unicode text input. ... ok
+test_format_time_precision_truncation (test_time_module.TestTimeUtilities.test_format_time_precision_truncation)
+Truncate formatted timedelta based on configured precision. ... ok
+test_format_time_unknown_type_raises_type_error (test_time_module.TestTimeUtilities.test_format_time_unknown_type_raises_type_error)
+Raise TypeError for unsupported object type. ... ok
+test_format_time_very_long_numeric_string_input (test_time_module.TestTimeUtilities.test_format_time_very_long_numeric_string_input)
+Handle huge numeric string that overflows float conversion logic. ... ok
+test_timedelta_to_seconds_with_fraction (test_time_module.TestTimeUtilities.test_timedelta_to_seconds_with_fraction)
+Convert days, seconds, and microseconds to fractional seconds. ... ok
+test_timeout_generator_accepts_unicode_iterable_items (test_time_module.TestTimeUtilities.test_timeout_generator_accepts_unicode_iterable_items)
+Yield Unicode items (Chinese/Arabic) correctly within timeout. ... ok
+test_timeout_generator_respects_timeout_multiplier_and_cap (test_time_module.TestTimeUtilities.test_timeout_generator_respects_timeout_multiplier_and_cap)
+Apply interval growth with multiplier and maximum interval cap. ... ok
+test_to_iterable_callable_and_value (test_time_module.TestTimeUtilities.test_to_iterable_callable_and_value)
+Resolve direct iterable and callable-based iterable. ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.052s
+
+OK

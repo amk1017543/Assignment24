@@ -1,0 +1,49 @@
+Unit Test Documentation for time.py
+===================================
+
+Overview
+--------
+This suite validates synchronous and asynchronous utilities in
+`c:/Assignment24/time.py` using Python `unittest`.
+
+Standards
+---------
+- PEP 8: test naming, line length, import ordering, and layout
+- PEP 287 style: sectioned reStructuredText documentation in this file
+
+Target Coverage
+---------------
+The tests cover these function groups:
+
+- `timedelta_to_seconds`
+- `delta_to_seconds`
+- `delta_to_seconds_or_none`
+- `format_time`
+- `_to_iterable`
+- `timeout_generator`
+- `aio_timeout_generator`
+- `aio_generator_timeout_detector`
+- `aio_generator_timeout_detector_decorator`
+
+Edge Cases Included
+-------------------
+- Unicode content in iterables (Chinese and Arabic)
+- Very long numeric string input (`"9" * 10000`)
+- Positive and negative infinity float input
+- Invalid non-numeric Unicode input failure path
+- Timeout callback and silent timeout behavior
+- Interval growth and maximum interval capping
+
+Dependencies
+------------
+The test suite now uses the installed `python_utils` package directly.
+
+Execution
+---------
+Command:
+
+`python -m unittest -v test_time_module.py`
+
+Readable report output with at-a-glance summary and per-test context:
+
+`c:/Assignment24/test_report.txt`
